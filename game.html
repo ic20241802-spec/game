@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Click the Button Game</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+  h1 { color: #4CAF50; }
+  button { padding: 20px 40px; font-size: 24px; cursor: pointer; border-radius: 10px; background-color: #ff9800; color: white; border: none; }
+  #score { font-size: 32px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Click the Button Game!</h1>
+<button id="clickBtn">Click Me!</button>
+<div id="score">Score: 0</div>
+
+<script>
+  let score = 0;
+  const btn = document.getElementById("clickBtn");
+  const scoreDiv = document.getElementById("score");
+
+  btn.addEventListener("click", () => {
+    score++;
+    scoreDiv.textContent = "Score: " + score;
+    // Move button randomly
+    btn.style.position = "absolute";
+    btn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    btn.style.left = Math.random() * (window.innerWidth - 200) + "px";
+  });
+</script>
+
+</body>
+</html>
